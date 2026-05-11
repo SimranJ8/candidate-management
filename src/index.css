@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root {
+  --container-width: 1100px;
+  --bg: #ffffff;
+  --muted: #6b7280;
+  --card-border: #e6e7eb;
+  --accent: #3b82f6;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+html,body,#root { height: 100%; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.app-header {
+  border-bottom: 1px solid var(--card-border);
+  background: #fff;
+}
+.header-inner {
+  display:flex;align-items:center;justify-content:space-between;padding:16px 0;
+}
+.app-title { font-size:20px;font-weight:600; }
+.header-actions { display:flex;gap:12px;align-items:center }
+
+.app-content { padding:28px 0; }
+.app-footer { border-top:1px solid var(--card-border); padding:16px 0; color:var(--muted); font-size:13px }
+
+/* Simple card for applicant */
+.simple-card {
+  border:1px solid var(--card-border);
+  border-radius:var(--radius);
+  padding:14px;
+  background:#fff;
+  cursor:pointer;
+  transition: box-shadow .15s ease, transform .12s ease;
+}
+.simple-card:hover { box-shadow:0 8px 20px rgba(15,23,42,0.06); transform: translateY(-4px); }
+.card-top { display:flex; gap:12px; align-items:center }
+.avatar { width:56px; height:56px; border-radius:999px; object-fit:cover }
+.card-title { flex:1 }
+.name { font-weight:600 }
+.email { font-size:13px; color:var(--muted); display:flex; gap:6px; align-items:center }
+.university { margin-top:10px; font-size:13px; color:var(--muted); display:flex; gap:6px; align-items:center }
+.skills { margin-top:10px; display:flex; gap:8px; flex-wrap:wrap }
+.more { font-size:12px; color:var(--muted) }
+
+/* Small utilities */
+.icon { width:14px; height:14px; vertical-align:middle }
+
+/* Make search/filter areas easier to read */
+.search-bar, .filter-dropdown { width:100%; max-width:360px }
+
+/* Responsive */
+@media (max-width: 640px) {
+  .container { padding: 16px }
+  .avatar { width:48px; height:48px }
+}
